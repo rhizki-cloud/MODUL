@@ -1,0 +1,555 @@
+/* ================================================= */
+/* style-pro.css - EMOform (Versi Profesional)       */
+/* Tema: Emosi Dinamis & Glassmorphism               */
+/* Status: FIXED (Desktop Rapi, Mobile Foto Utuh)    */
+/* ================================================= */
+
+/* --- Keyframes (Jantung Animasi) --- */
+
+@keyframes animatedBodyBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes gradientButton {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes contentSlideIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes imageZoom {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes pulseEmoji {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2) rotate(5deg); }
+    100% { transform: scale(1); }
+}
+
+@keyframes blobFloat1 {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(50px, -80px) scale(1.1); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes blobFloat2 {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-60px, 70px) scale(0.9); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes emoteFloatUp {
+    0% { transform: translateY(0) rotate(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-600px) rotate(720deg) scale(0.3); opacity: 0; }
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100px); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+@keyframes pulseGlow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* --- Pengaturan Dasar & Latar Belakang --- */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #ccf5cf, #d1f8fa, #f1e0cd, #cdf7f5);
+    background-size: 400% 400%;
+    animation: animatedBodyBG 5s ease infinite;
+    min-height: 100vh;
+    background-attachment: fixed;
+    color: #212529;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* --- Kustom Scrollbar --- */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: #c1d5c7;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #4a7c59;
+}
+
+/* --- 1. Halaman index.html & welcome.html (Split Screen Desktop) --- */
+
+.split-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.split-content {
+    flex-basis: 50%;
+    padding: 4rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: contentSlideIn 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s forwards;
+    opacity: 0;
+}
+
+.split-visual {
+    flex-basis: 50%;
+    background-color: #e8f5e9;
+    overflow: hidden;
+    position: relative;
+    animation: contentSlideIn 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.6s forwards;
+    opacity: 0;
+}
+
+.split-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: imageZoom 15s ease-in-out infinite;
+}
+
+.welcome-card, .welcome-container {
+    padding: 3rem;
+    border: none;
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+}
+.welcome-container {
+    max-width: 600px;
+}
+
+.welcome-header {
+    font-weight: 600;
+    color: #20c4bf;
+    margin-bottom: 1.5rem;
+    font-size: 2.5rem;
+}
+.welcome-name {
+    font-weight: 700;
+    color: #2a6f47;
+    font-size: 3rem;
+    line-height: 1.2;
+}
+.welcome-container p {
+    font-size: 1.2rem;
+    color: #495057;
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+}
+.form-control:focus {
+    border-color: #4a7c59;
+    box-shadow: 0 0 15px rgba(74, 124, 89, 0.3), 0 0 0 0.25rem rgba(74, 124, 89, 0.2);
+}
+
+/* --- 2. Halaman module.html (Layout & Sidebar) --- */
+
+.blob-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -10;
+    overflow: hidden;
+}
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+}
+.blob1 {
+    width: 400px; height: 400px;
+    background: #a5d6a7;
+    top: -100px; left: -100px;
+    animation: blobFloat1 20s infinite alternate;
+}
+.blob2 {
+    width: 300px; height: 300px;
+    background: #b2ebf2;
+    bottom: -50px; right: -50px;
+    animation: blobFloat2 18s infinite alternate;
+}
+
+/* Sidebar Desktop (Default) */
+.sidebar-header span {
+    color: #20c4bf;
+}
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 280px;
+    background: linear-gradient(-45deg, #a0defa, #97ece5, #fdccb9);
+    background-size: 400% 400%;
+    animation: pulseGlow 18s infinite alternate ease-in-out;
+    padding: 1.5rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+.sidebar .nav-link {
+    color: #333;
+    font-weight: 500;
+    padding: 0.8rem 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 0.25rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    border: 1px solid transparent;
+}
+.sidebar .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #2a6f47;
+    font-weight: 600;
+    border: 1px solid rgba(74, 124, 89, 0.2);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.sidebar .nav-link:hover:not(.active) {
+    background-color: rgba(255, 255, 255, 0.5);
+    transform: translateX(5px);
+    color: #2a6f47;
+}
+
+/* Main Content Desktop (Default) */
+.main-content {
+    margin-left: 280px; /* PENTING: Jarak untuk sidebar di desktop */
+    padding: 2.5rem;
+    background: linear-gradient(-45deg, #ccf5cf, #d1f8fa, #f1e0cd, #cdf7f5);
+    background-size: 400% 400%;
+    animation: animatedBodyBG 5s ease infinite;
+    min-height: 100vh;
+    border-top-left-radius: 1.5rem;
+    border-bottom-left-radius: 1.5rem;
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.08);
+}
+
+.tab-pane {
+    animation: contentSlideIn 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* --- 3. Halaman Summary --- */
+
+.center-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+    position: relative;
+    z-index: 1;
+}
+.summary-container {
+    padding: 3rem;
+    border: none;
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 800px;
+    animation: contentSlideIn 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+.summary-header {
+    font-weight: 600;
+    color: #4a7c59;
+    text-align: center;
+    border-bottom: 2px solid #e6f0e9;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+}
+.summary-answer {
+    background-color: #f8f9fa;
+    border: 1px solid #eef1f3;
+    border-left: 4px solid #4a7c59;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    min-height: 80px;
+    white-space: pre-wrap;
+    font-style: italic;
+    color: #333;
+    transition: all 0.3s ease;
+}
+.summary-answer:hover {
+    background-color: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Elemen Umum & Komponen --- */
+
+.btn-primary {
+    padding: 0.7rem 1.4rem;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    color: white;
+    border: none;
+    transition: all 0.3s ease;
+    background: linear-gradient(-45deg, #4a7c59, #5a9a6e, #2a6f47, #5cb85c);
+    background-size: 400% 400%;
+    animation: gradientButton 10s ease infinite;
+    box-shadow: 0 4px 15px rgba(74, 124, 89, 0.3);
+}
+.btn-primary:hover {
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(74, 124, 89, 0.5);
+}
+
+.hero-image {
+    height: 250px;
+    background-size: cover;
+    background-position: top;
+    border-radius: 1rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    color: rgb(250, 250, 250);
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 1), 0 3px 10px rgba(0, 0, 0, 1);
+    font-size: 2.75rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    background-attachment: fixed;
+}
+
+.card {
+    border: none;
+    border-radius: 0.75rem !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1rem;
+    transition: all 0.4s;
+}
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+}
+
+/* Modal Glassmorphism */
+.modal-content {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 1rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.list-group-item-success {
+    background-color: #e6f0e9 !important;
+    color: #2a6f47 !important;
+    border-color: #4a7c59;
+}
+
+/* Interaksi Emoji */
+#emotion-selection-view span {
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+#emotion-selection-view span:hover {
+    transform: scale(1.6) rotate(20deg);
+}
+
+/* --- Fitur Tambahan (Balon, Partikel, Tools) --- */
+
+/* Balon Perayaan */
+.balloon-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+    z-index: 2; pointer-events: none; overflow: hidden;
+}
+.balloon {
+    width: 70px; height: 90px;
+    background-color: #ffc107;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    position: absolute; bottom: -100px; opacity: 0.7;
+    animation: floatUp 15s infinite ease-in;
+}
+.balloon::after {
+    content: ''; position: absolute; bottom: -10px; left: 50%;
+    transform: translateX(-50%); width: 2px; height: 10px;
+    background-color: inherit;
+}
+/* Variasi Balon */
+.balloon:nth-child(1) { background: #d94c4c; left: 10%; animation-duration: 7s; }
+.balloon:nth-child(2) { background: #4CAF50; left: 25%; animation-duration: 7s; animation-delay: 2s; }
+.balloon:nth-child(3) { background: #2196F3; left: 40%; animation-duration: 7s; animation-delay: 5s; }
+.balloon:nth-child(4) { background: #FFEB3B; left: 60%; animation-duration: 7s; animation-delay: 1s; }
+.balloon:nth-child(5) { background: #9C27B0; left: 75%; animation-duration: 7s; animation-delay: 7s; }
+.balloon:nth-child(6) { background: #FF9800; left: 85%; animation-duration: 7s; animation-delay: 4s; }
+.balloon:nth-child(7) { background: #4a7c59; left: 50%; animation-duration: 7s; animation-delay: 9s; }
+
+/* Partikel Emosi */
+.modal-body { position: relative; }
+.emote-particle {
+    position: absolute; bottom: 80px; font-size: 1.5rem;
+    pointer-events: none; z-index: 9999;
+    animation: emoteFloatUp 4.5s ease-out forwards;
+}
+#feedback-correct, #feedback-incorrect { display: none; }
+
+/* Tools: Stop & Reframing */
+.btn-outline-primary {
+    border-color: #4a7c59; color: #4a7c59; font-weight: 500; transition: all 0.3s;
+}
+.btn-outline-primary:hover {
+    background: #4a7c59; color: white;
+}
+.stop-item-card, .reframing-example {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.75rem;
+    padding: 1rem;
+}
+.stop-letter {
+    width: 45px; height: 45px; background: #e6f0e9; color: #2a6f47;
+    border-radius: 50%; display: grid; place-items: center;
+    font-weight: 600; font-size: 1.5rem;
+}
+.reframing-example p::before {
+    content: ''; width: 24px; height: 24px; margin-right: 0.75rem;
+    display: inline-block; text-align: center; border-radius: 50%; font-weight: 700;
+}
+.text-negative::before { content: '✗'; color: #d94c4c; border: 2px solid #d94c4c; }
+.text-positive::before { content: '✓'; color: #2a6f47; border: 2px solid #2a6f47; }
+
+/* Jurnal Syukur */
+#pastGratitudeEntries { max-height: 250px; overflow-y: auto; padding-right: 10px; }
+.past-entry {
+    background: rgba(230, 240, 233, 0.5); border-left: 4px solid #4a7c59;
+    padding: 0.75rem 1rem; border-radius: 0.5rem; margin-bottom: 0.75rem;
+}
+
+/* SweetAlert Styling */
+.swal2-textarea {
+    font-family: 'Poppins', sans-serif !important;
+    border-radius: 0.5rem !important;
+}
+.swal2-textarea:focus {
+    border-color: #4a7c59 !important;
+    box-shadow: 0 0 0 0.25rem rgba(74, 124, 89, 0.25) !important;
+}
+
+/* ================================================= */
+/* --- MOBILE RESPONSIVE FIX (OFF-CANVAS MENU) ---   */
+/* ================================================= */
+
+/* Tombol Hamburger (Desktop: Hidden) */
+.mobile-nav-toggle {
+    display: none;
+    position: fixed; top: 15px; left: 15px; z-index: 9999;
+    background: linear-gradient(-45deg, #4a7c59, #2a6f47);
+    color: white; border: none; border-radius: 50%;
+    width: 45px; height: 45px;
+    align-items: center; justify-content: center;
+    font-size: 1.2rem; cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.mobile-nav-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5); z-index: 999;
+    opacity: 0; visibility: hidden; transition: all 0.3s ease;
+    backdrop-filter: blur(2px);
+}
+.mobile-nav-overlay.active { opacity: 1; visibility: visible; }
+
+/* --- MENU NAVBAR HORIZONTAL (Optional jika dipakai) --- */
+.menu-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.menu-item {
+    display: flex; align-items: center; gap: 8px; background: white;
+    padding: 10px 14px; border-radius: 12px; text-decoration: none;
+    color: #333; transition: 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* ============================================================ */
+/* MEDIA QUERY: UPDATE UNTUK HP (AGAR GAMBAR TIDAK TERPOTONG)  */
+/* ============================================================ */
+@media (max-width: 768px) {
+    
+    /* 1. Munculkan Tombol Hamburger */
+    .mobile-nav-toggle { display: flex; }
+
+    /* 2. Sidebar Sembunyi (Off-canvas) */
+    .sidebar {
+        left: -300px;
+        width: 260px;
+        box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+    }
+    .sidebar.mobile-active { left: 0; }
+
+    /* 3. Main Content Full Width */
+    .main-content {
+        margin-left: 0 !important;
+        padding: 1rem !important;
+        width: 100% !important;
+        padding-top: 70px !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    /* 4. Hero Image adjustment */
+    .hero-image {
+        height: 180px; font-size: 1.8rem;
+        background-attachment: scroll;
+    }
+
+    /* --- PERBAIKAN GAMBAR DI SINI --- */
+    
+    /* 5. Split Screen jadi Tumpuk dengan Scroll Aktif */
+    .split-container { 
+        flex-direction: column; 
+        height: auto; /* Biarkan tinggi menyesuaikan isi (bisa discroll) */
+        min-height: 100vh;
+        overflow-y: auto; 
+    }
+
+    .split-content { 
+        padding: 3rem 1.5rem;
+        flex-basis: auto;
+        order: 1; /* Teks di atas */
+    }
+
+    .split-visual { 
+        /* Pastikan tinggi area cukup untuk foto */
+        flex-basis: 400px; 
+        min-height: 400px; 
+        order: 2; /* Gambar di bawah */
+    }
+
+    .split-visual img {
+        /* FOKUS KE ATAS (WAJAH) agar tidak terpotong */
+        object-position: top center; 
+    }
+
+    /* 6. Menu Nav Full Width */
+    .menu-item { width: 100%; justify-content: center; }
+}
